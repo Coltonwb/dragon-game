@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon game</title>
+<meta name="claude:search" content="A turn-based board game for one to four people on one screen, with computer players to fill empty seats. Race to the treasure in the middle of the board, move your wall to block rivals and hide from the dragon that guards it. Colorful retro pixel art with a wizard, a knight, a princess and a witch. Opens with a short intro, then a menu. Works on phones with touch controls. Similar to Quoridor.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="menu">
+
+<section class="screen" id="intro" aria-label="Intro">
+  <canvas class="film" width="960" height="600" role="img" aria-label="A dragon asleep on gold while four treasure hunters sneak in"></canvas>
+  <p class="box" id="caption" aria-live="polite"></p>
+  <button id="skip">Skip</button>
+</section>
+
+<section class="screen" id="menu">
+  <h1>Dragon Game</h1>
+  <canvas class="film" width="960" height="600" role="img" aria-label="The dragon and the four treasure hunters"></canvas>
+  <div class="stack">
+    <button id="resume" class="main">Keep playing</button>
+    <button id="play" class="main">Play</button>
+    <button data-go="settings">Settings</button>
+    <button data-go="how">How to play</button>
+  </div>
+</section>
+
+<section class="screen" id="settings">
+  <h2>Settings</h2>
+  <div class="box">
+    <label>Players <select id="count"><option value="2">2</option><option value="2x2">2, two pieces, far apart</option><option value="2x2x1">2, two pieces, same corner</option><option value="4" selected>4</option></select></label>
+    <div id="who"></div>
+    <details><summary>Rule tests</summary>
+      <label class="check"><input type="checkbox" id="dice" checked> Dice (off = players 3, dragon 2)</label>
+      <label>Dragon <select id="pace"><option value="0">Sits until it sees someone</option><option value="1">Circles its gold</option></select></label>
+      <label>Gold fence <select id="fence"><option value="small">Small (1x1)</option><option value="big">Big (3x3)</option><option value="none">None</option></select></label>
+    </details>
+    <p id="later">Changes start with your next new game.</p>
+  </div>
+  <div class="stack"><button data-go="menu" class="main">Done</button></div>
+</section>
+
+<section class="screen" id="how">
+  <h2>How to play</h2>
+  <div class="box">
+    <div id="keys"></div>
+    <ul>
+      <li>Reach the gold in the middle first.</li>
+      <li>Each turn: move up to your roll, place your wall, or move your wall to a new spot.</li>
+      <li>Walls can't block the gold or the lair openings.</li>
+      <li>Land on someone to send them back to start.</li>
+      <li>The dragon sees every dark square. Hide behind walls.</li>
+      <li>It never leaves its lair, and ignores anyone outside.</li>
+      <li>It chases the closest player it sees. Hide, and it checks where it last saw you.</li>
+      <li>Nobody can win while the dragon is on the gold.</li>
+      <li>The dragon has its own die: asleep, 1, 2, 3, or 4.</li>
+      <li>The low wooden fence blocks walking, not seeing. Reach the gold from the left or right.</li>
+      <li>The dark rock walls are the lair. They never move. Get in through the 4 openings.</li>
+    </ul>
+  </div>
+  <div class="stack"><button data-go="menu" class="main">Done</button><button id="replay">Watch the intro</button></div>
+</section>
+
+<main class="screen" id="game">
+  <canvas id="board" role="img" aria-label="Game board"></canvas>
+  <aside>
+    <p id="turn" aria-live="polite"></p>
+    <p id="roll"></p>
+    <p id="hint" class="box"></p>
+    <div id="controls">
+      <button id="move">Move</button><button id="wall">Wall</button>
+      <button id="aux"></button><button id="ok">Confirm</button>
+    </div>
+    <button id="new" class="main">Play again</button>
+    <div id="seats"></div>
+    <p id="log"></p>
+    <p id="round"></p>
+    <button id="tomenu">Menu</button>
+  </aside>
+</main>
+
+<script src="game.js"></script>
+<script src="bots.js"></script>
+<script src="art.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

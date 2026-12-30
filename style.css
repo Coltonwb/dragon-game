@@ -1,0 +1,78 @@
+/* Handheld adventure game look: night sky behind, white dialog boxes, chunky buttons. */
+:root { color-scheme: light; --ink: #1a1020; --night: #221b3a; --gold: #ffd83d; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100svh; background: var(--night); color: #fff; font: 22px/1.2 "Jersey 15", ui-monospace, monospace; font-synthesis: none; font-variant-ligatures: none; letter-spacing: .02em; overflow-x: clip; }
+canvas { display: block; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: "Press Start 2P", ui-monospace, monospace; font-weight: 400; letter-spacing: 0; }
+h1 { font-size: clamp(26px, 8vw, 52px); line-height: 1.15; color: var(--gold); text-align: center; text-shadow: 0 4px 0 #a3142e, 0 8px 0 var(--ink); }
+h2 { font-size: 24px; color: var(--gold); }
+.box { background: #fff; color: var(--ink); border: 4px solid var(--ink); outline: 3px solid #fff; border-radius: 6px; padding: 12px 16px; }
+button, select { font: inherit; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 6px; min-height: 48px; padding: 6px 14px; }
+button { font-weight: 700; cursor: pointer; box-shadow: inset 0 -5px 0 #cfc7e0; touch-action: manipulation; }
+button:active { box-shadow: inset 0 3px 0 #cfc7e0; }
+button.main, #ok { background: var(--gold); box-shadow: inset 0 -5px 0 #e0a010; }
+@media (hover: hover) { button:hover { background: #e6e0f5; } button.main:hover, #ok:hover:enabled { background: #ffe88a; } }
+:focus-visible { outline: 4px solid #8ff0ff; outline-offset: 2px; }
+
+.screen { display: none; }
+[data-screen=intro] #intro, [data-screen=menu] #menu, [data-screen=settings] #settings, [data-screen=how] #how {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: 100svh; padding: 20px 16px; }
+.film { width: min(100%, 720px, calc((100svh - 330px) * 1.6)); min-width: min(100%, 280px); height: auto; aspect-ratio: 8 / 5; border: 4px solid var(--ink); outline: 3px solid #fff; border-radius: 6px; }
+#caption { width: min(100%, 560px); min-height: 84px; font-size: 27px; }
+.stack { display: grid; gap: 10px; width: min(100%, 320px); }
+.stack button { font-size: 28px; min-height: 54px; }
+#settings .box, #how .box { width: min(100%, 560px); }
+label { display: grid; gap: 4px; margin: 0 0 14px; } label.check { display: block; padding: 10px 0; }
+select { width: 100%; } input { width: 22px; height: 22px; vertical-align: middle; }
+#who label { grid-template-columns: 44px 1fr; align-items: center; column-gap: 10px; } #who img { width: 40px; height: 48px; object-fit: contain; image-rendering: pixelated; grid-row: span 2; }
+summary { cursor: pointer; padding: 10px 0; } #later { margin-top: 8px; }
+ul { padding-left: 20px; margin: 12px 0 0; } li { margin: 6px 0; }
+.key { display: flex; align-items: center; gap: 12px; margin: 6px 0; } .key canvas { flex: none; width: 48px; height: 48px; }
+
+/* Game, with a mouse */
+[data-screen=game] #game { display: flex; justify-content: center; align-items: flex-start; gap: 28px; padding: 16px; }
+#board { width: min(100% - 300px, calc(100svh - 32px)); aspect-ratio: 1; border-radius: 4px; outline: 3px solid #fff; touch-action: manipulation; }
+aside { width: 272px; display: grid; gap: 14px; }
+#turn { font-size: 36px; line-height: 1; font-weight: 700; }
+#roll { font-size: 26px; }
+#roll b { display: inline-grid; place-items: center; min-width: 46px; min-height: 46px; padding: 0 8px; margin: 0 6px; background: #fff; color: var(--ink); border: 3px solid var(--ink); outline: 2px solid #fff; border-radius: 8px; font-size: 34px; line-height: 1; }
+#hint { min-height: 78px; }
+#controls { display: none; }
+.seat { display: flex; align-items: center; gap: 10px; padding: 4px 8px; border: 3px solid transparent; border-radius: 6px; }
+.seat.on { background: #fff; color: var(--ink); border-color: var(--gold); font-weight: 700; }
+.seat img { width: 38px; height: 44px; object-fit: contain; image-rendering: pixelated; }
+#log { min-height: 48px; }
+
+/* Phones and tablets: status on top, board, then big buttons under your thumb. */
+.touch[data-screen=game] #game { flex-wrap: wrap; gap: 0 12px; padding: 6px 8px 16px; justify-content: flex-start; align-items: center; }
+.touch aside { display: contents; }
+.touch #turn { order: 1; flex: 1; font-size: 29px; }
+.touch #roll { order: 2; font-size: 22px; } .touch #roll b { min-width: 38px; min-height: 36px; font-size: 27px; margin: 2px 2px 2px 6px; }
+.touch #board { order: 3; width: min(100%, max(290px, 100svh - 232px)); margin: 6px auto 8px; }
+.touch #board.wall { touch-action: none; }
+.touch #hint { order: 4; width: 100%; min-height: 52px; padding: 3px 10px; font-size: 20px; line-height: 1; margin: 3px 3px 10px; display: grid; align-items: center; }
+.touch #controls { order: 5; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.touch #controls button { font-size: 25px; }
+.touch #controls.off { visibility: hidden; }
+.touch #controls.over { display: none; }
+.touch #controls [aria-pressed=true] { background: var(--ink); color: #fff; border-color: #fff; box-shadow: none; }
+.touch #ok:disabled { background: transparent; color: #d5cdea; border: 3px dashed #d5cdea; box-shadow: none; }
+.touch #new { order: 6; width: 100%; }
+.touch #seats { order: 7; width: 100%; display: grid; grid-template-columns: 1fr 1fr; margin: 14px 0 10px; }
+.touch #tomenu { order: 8; width: 100%; }
+.touch #round { order: 9; width: 100%; margin: 12px 0 0; }
+.touch #log { display: none; }
+#new[hidden], #resume[hidden] { display: none; }
+
+/* Phone held sideways: board on the left, everything else on the right. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .touch[data-screen=game] #game { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; }
+  .touch aside > * { grid-column: 2; }
+  .touch #turn { grid-row: 1; } .touch #roll { grid-row: 1; justify-self: end; }
+  .touch #board { grid-column: 1; grid-row: 1 / span 12; width: calc(100svh - 16px); margin: 2px 4px 0 0; align-self: start; }
+  .film { width: min(46vw, calc((100svh - 40px) * 1.6)); }
+  [data-screen=menu] #menu, [data-screen=intro] #intro { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: 10px 20px; }
+  #menu .film, #intro .film { grid-row: 1 / span 2; grid-column: 1; } #menu h1, #menu .stack, #caption, #skip { grid-column: 2; }
+  #menu h1 { font-size: 24px; } #menu .stack { gap: 6px; } #menu .stack button { min-height: 46px; font-size: 22px; }
+}
